@@ -1,0 +1,12 @@
+[
+  {
+    "invoice_no": "LIVE-TEST-001",
+    "supplier_name": "Acme Corp",
+    "tax_amount": 1526.0
+  },
+  {
+    "invoice_no": "LIVE-TEST-002",
+    "supplier_name": "Globex Inc",
+    "tax_amount": 2500.0
+  }
+]

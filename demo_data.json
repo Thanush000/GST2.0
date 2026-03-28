@@ -1,0 +1,20 @@
+[
+    {
+        "Party Name": "Logistics Pro",
+        "Books Amount": 45000,
+        "GSTR-2B Amount": 0,
+        "Invoice No": "LP-101"
+    },
+    {
+        "Party Name": "Global Tech",
+        "Books Amount": 12500,
+        "GSTR-2B Amount": 1250,
+        "Invoice No": "GT-55"
+    },
+    {
+        "Party Name": "Airtel/Jio",
+        "Books Amount": 2100,
+        "GSTR-2B Amount": 2100,
+        "Invoice No": "AJ-99"
+    }
+]

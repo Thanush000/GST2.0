@@ -1,0 +1,38 @@
+{
+    "data": {
+        "b2b": [
+            {
+                "ctin": "27GUEST1234",
+                "inv": [
+                    {
+                        "inum": "LIVE-TEST-001",
+                        "dt": "01-03-2026",
+                        "val": 1526,
+                        "pos": "27",
+                        "rchrg": "N",
+                        "inv_typ": "R",
+                        "itcavl": "Y",
+                        "itc_details": {
+                            "txval": 1000,
+                            "iamt": 526
+                        }
+                    }
+                ]
+            },
+            {
+                "ctin": "07GLOBEX999",
+                "inv": [
+                    {
+                        "inum": "LIVE-TEST-002",
+                        "dt": "05-03-2026",
+                        "val": 2500,
+                        "itc_details": {
+                            "txval": 2000,
+                            "iamt": 0
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
