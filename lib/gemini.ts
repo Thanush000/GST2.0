@@ -24,7 +24,7 @@ Authorized Signatory / Tax Practitioner`;
   }
 
   try {
-    const model = genAI.getGenerativeAIModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
     const prompt = `You are an expert Indian Chartered Accountant (CA) specializing in GST law. 
 Draft a professional, legally sound reply to a GST Scrutiny Notice.
 GSTIN: ${gstin}

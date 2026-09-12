@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ProtectedRoute } from '@/components/auth/protected-route';
 import { useAuth } from '@/lib/auth-context';
-import { Sparkles, LayoutDashboard, FileSpreadsheet, Bot, LogOut, User } from 'lucide-react';
+import { Sparkles, LayoutDashboard, FileSpreadsheet, LogOut, User } from 'lucide-react';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();

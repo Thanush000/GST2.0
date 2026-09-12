@@ -11,12 +11,45 @@ export interface InvoiceItem {
   itcEligible: string;
 }
 
-export function parseGstr2bJson(jsonContent: any): Array<{ inum: string; ctin: string; tax: number; date: string }> {
+interface Gstr2bInvoiceItem {
+  itm_det?: {
+    iamt?: number | string;
+    txval?: number | string;
+  };
+}
+
+interface Gstr2bInvoice {
+  inum?: string;
+  invoice_no?: string;
+  dt?: string;
+  date?: string;
+  val?: number | string;
+  itc_details?: {
+    iamt?: number | string;
+    txval?: number | string;
+  };
+  itms?: Gstr2bInvoiceItem[];
+}
+
+interface Gstr2bSupplier {
+  ctin?: string;
+  inv?: Gstr2bInvoice[];
+}
+
+interface Gstr2bDataPayload {
+  data?: {
+    b2b?: Gstr2bSupplier[];
+  };
+  b2b?: Gstr2bSupplier[];
+}
+
+export function parseGstr2bJson(jsonContent: unknown): Array<{ inum: string; ctin: string; tax: number; date: string }> {
   const result: Array<{ inum: string; ctin: string; tax: number; date: string }> = [];
 
   try {
-    const rawData = jsonContent.data || jsonContent;
-    const b2bList = rawData.b2b || [];
+    const rawData = (typeof jsonContent === 'object' && jsonContent !== null) ? jsonContent as Gstr2bDataPayload : {};
+    const effectiveData = rawData.data || rawData;
+    const b2bList = effectiveData.b2b || [];
 
     for (const supplier of b2bList) {
       const ctin = supplier.ctin || 'UNKNOWN_GSTIN';
@@ -30,7 +63,7 @@ export function parseGstr2bJson(jsonContent: any): Array<{ inum: string; ctin: s
         if (inv.itc_details) {
           taxAmount = Number(inv.itc_details.iamt || inv.itc_details.txval || 0);
         } else if (inv.itms && inv.itms.length > 0) {
-          taxAmount = inv.itms.reduce((acc: number, item: any) => {
+          taxAmount = inv.itms.reduce((acc: number, item: Gstr2bInvoiceItem) => {
             const det = item.itm_det || {};
             return acc + Number(det.iamt || det.txval || 0);
           }, 0);
@@ -50,11 +83,27 @@ export function parseGstr2bJson(jsonContent: any): Array<{ inum: string; ctin: s
   return result;
 }
 
-export function parseBooksJson(jsonContent: any): Array<{ inum: string; supplier: string; tax: number; date: string }> {
+interface BooksItemInput {
+  invoice_no?: string;
+  inum?: string;
+  "Invoice No"?: string;
+  supplier_name?: string;
+  supplier?: string;
+  ctin?: string;
+  "Party Name"?: string;
+  tax_amount?: number | string;
+  tax?: number | string;
+  "Books Amount"?: number | string;
+  date?: string;
+}
+
+export function parseBooksJson(jsonContent: unknown): Array<{ inum: string; supplier: string; tax: number; date: string }> {
   const result: Array<{ inum: string; supplier: string; tax: number; date: string }> = [];
 
   try {
-    const list = Array.isArray(jsonContent) ? jsonContent : [jsonContent];
+    const list = Array.isArray(jsonContent)
+      ? (jsonContent as BooksItemInput[])
+      : (typeof jsonContent === 'object' && jsonContent !== null ? [jsonContent as BooksItemInput] : []);
 
     for (const item of list) {
       const inum = String(item.invoice_no || item.inum || item["Invoice No"] || '').trim();

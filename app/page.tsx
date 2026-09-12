@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { 
-  FileCheck, 
   Bot, 
   FileSpreadsheet, 
   Sparkles, 
@@ -17,7 +16,6 @@ import {
   Upload,
   Zap,
   Filter,
-  ArrowRight,
   Database,
   FileCode
 } from 'lucide-react';
@@ -70,8 +68,8 @@ export default function HomePage() {
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'MATCHED' | 'MISMATCH'>('ALL');
   
   // Raw Data States
-  const [gstr2bRaw, setGstr2bRaw] = useState<any>(defaultGovtGstr2b);
-  const [booksRaw, setBooksRaw] = useState<any>(defaultBooksData);
+  const [gstr2bRaw, setGstr2bRaw] = useState<unknown>(defaultGovtGstr2b);
+  const [booksRaw, setBooksRaw] = useState<unknown>(defaultBooksData);
   
   // Reconciled List
   const [reconciledItems, setReconciledItems] = useState<InvoiceItem[]>(() => {
@@ -101,7 +99,7 @@ export default function HomePage() {
         const parsedBooks = parseBooksJson(booksRaw);
         setReconciledItems(reconcileData(parsedBooks, parsedG2b));
         setActiveScenarioName(`Custom GSTR-2B (${file.name})`);
-      } catch (err) {
+      } catch {
         alert('Invalid GSTR-2B JSON file format');
       }
     };
@@ -120,7 +118,7 @@ export default function HomePage() {
         const parsedBooks = parseBooksJson(json);
         setReconciledItems(reconcileData(parsedBooks, parsedG2b));
         setActiveScenarioName(`Custom Books (${file.name})`);
-      } catch (err) {
+      } catch {
         alert('Invalid Books JSON file format');
       }
     };
@@ -388,7 +386,11 @@ export default function HomePage() {
             {/* Current Active Scenario Badge */}
             <div className="flex items-center justify-between bg-slate-950 px-4 py-2 rounded-xl border border-slate-800/80 text-xs">
               <div className="flex items-center space-x-2">
-                <Database className="w-3.5 h-3.5 text-blue-400" />
+                {isReconciling ? (
+                  <RefreshCw className="w-3.5 h-3.5 text-blue-400 animate-spin" />
+                ) : (
+                  <Database className="w-3.5 h-3.5 text-blue-400" />
+                )}
                 <span className="text-slate-400">Active Test Scenario:</span>
                 <strong className="text-white font-mono">{activeScenarioName}</strong>
               </div>

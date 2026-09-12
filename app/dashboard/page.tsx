@@ -5,11 +5,8 @@ import Link from 'next/link';
 import { 
   Building2, 
   FileSpreadsheet, 
-  AlertTriangle, 
   CheckCircle2, 
   ArrowUpRight, 
-  Plus, 
-  FileText,
   Clock,
   ShieldCheck
 } from 'lucide-react';

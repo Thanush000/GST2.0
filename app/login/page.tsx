@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sparkles, ArrowLeft, CheckCircle2, AlertCircle, Lock, UserCheck } from 'lucide-react';
+import { Sparkles, ArrowLeft, CheckCircle2, AlertCircle, UserCheck } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 
 export default function LoginPage() {
